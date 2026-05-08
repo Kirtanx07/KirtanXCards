@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ─── Primary SEO ─── -->
+<title>KirtanXCards — Song Card Studio | Printable Lyric Cards</title>
+<meta name="description" content="Create beautiful printable song lyric cards for wall art, gifts, and decoration. 5 card styles, 20 color palettes, handwriting fonts. Free, no login required. Works with Spotify search.">
+<meta name="keywords" content="song lyric cards, printable music cards, spotify lyric art, music gift cards, lyric wall art, song card maker, printable lyric poster">
+<meta name="author" content="Kirtan Kumar Kori">
+<link rel="canonical" href="https://kirtanxcards.vercel.app/">
+
+<!-- ─── Open Graph / Facebook ─── -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kirtanxcards.vercel.app/">
+<meta property="og:title" content="KirtanXCards — Song Card Studio">
+<meta property="og:description" content="Create beautiful printable song lyric cards for wall art, gifts & decoration. Free, no account needed. Spotify search built-in.">
+<meta property="og:site_name" content="KirtanXCards">
+
+<!-- ─── Twitter Card ─── -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KirtanXCards — Song Card Studio">
+<meta name="twitter:description" content="Create beautiful printable song lyric cards. 5 styles · 20 colors · Spotify search · Free.">
+<meta name="twitter:creator" content="@kirtan">
+
+<!-- ─── PWA / App ─── -->
+<meta name="theme-color" content="#1DB954">
+<meta name="application-name" content="KirtanXCards">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KirtanXCards">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- ─── Performance Hints ─── -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://accounts.spotify.com">
+<link rel="dns-prefetch" href="https://api.spotify.com">
+
+<!-- ─── Fonts ─── -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;700&family=Pacifico&family=Permanent+Marker&family=Kalam:wght@300;400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<!-- ─── Structured Data ─── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KirtanXCards",
+  "description": "Create beautiful printable song lyric cards for wall art, gifts, and decoration. Free tool with Spotify search integration.",
+  "url": "https://kirtanxcards.vercel.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Kirtan Kumar Kori" }
+}
+</script>
+
+<style>
+/* ══════════════════════════════════════════════
+   RESET & VARIABLES
+══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1DB954;--g2:#1ed760;
+  --bg:#080808;--bg2:#111;--bg3:#181818;--bg4:#202020;
+  --border:#222;--border2:#2e2e2e;--border3:#3a3a3a;
+  --text:#f0f0f0;--muted:#777;--muted2:#444;
+  --red:#e84545;--radius:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font-family:'Nunito',sans-serif}
+input,textarea,select{font-family:'Nunito',sans-serif}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border3);border-radius:99px}
+a{color:var(--g);text-decoration:none}
+a:hover{text-decoration:underline}
+input[type=file]{display:none}
+
+/* ══════════════════════════════════════════════
+   TOP NAV
+══════════════════════════════════════════════ */
+.topnav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(8,8,8,0.95);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;height:56px;
+  display:flex;align-items:center;gap:16px;
+}
+.logo{font-family:'Syne',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--g),#fff 70%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap}
+.nav-tabs{display:flex;gap:3px;flex:1;justify-content:center}
+.nav-tab{padding:5px 13px;border-radius:100px;border:none;background:transparent;
+  color:var(--muted);font-size:0.78rem;font-weight:700;transition:all 0.18s;white-space:nowrap}
+.nav-tab:hover{color:var(--text);background:var(--bg3)}
+.nav-tab.active{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.nav-right{display:flex;gap:6px;align-items:center;margin-left:auto}
+
+/* ══════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════ */
+.main-wrap{max-width:1180px;margin:0 auto;padding:24px 20px 120px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ══════════════════════════════════════════════
+   SECTION HEADERS
+══════════════════════════════════════════════ */
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sh h2{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800}
+.badge{background:var(--bg3);border:1px solid var(--border2);padding:2px 8px;
+  border-radius:100px;font-size:0.68rem;color:var(--muted);font-weight:700}
+.badge.green{border-color:var(--g);color:var(--g)}
+hr.div{border:none;border-top:1px solid var(--border);margin:22px 0}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn{padding:8px 18px;border-radius:100px;border:none;
+  font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:800;
+  transition:all 0.18s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-ghost{background:var(--bg3);border:1px solid var(--border2);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--g);color:var(--g)}
+.btn-green{background:var(--g);color:#000}
+.btn-green:hover{background:var(--g2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(29,185,84,0.3)}
+.btn-og{background:transparent;border:1.5px solid var(--g);color:var(--g)}
+.btn-og:hover{background:var(--g);color:#000}
+.btn-red{background:#2a0a0a;border:1px solid var(--red);color:var(--red)}
+.btn-red:hover{background:var(--red);color:#fff}
+.btn-sm{padding:5px 12px;font-size:0.72rem}
+.btn-lg{padding:11px 28px;font-size:0.9rem}
+
+/* ══════════════════════════════════════════════
+   FORM FIELDS
+══════════════════════════════════════════════ */
+.fld{display:flex;flex-direction:column;gap:3px}
+.fld label{font-size:0.62rem;font-weight:800;letter-spacing:0.08em;color:var(--muted2);text-transform:uppercase}
+.fld input,.fld textarea,.fld select{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:9px;
+  color:var(--text);padding:8px 11px;font-size:0.82rem;outline:none;transition:border-color 0.2s;width:100%}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--g)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted2)}
+.fld textarea{resize:vertical;min-height:70px;line-height:1.55}
+.fld select option{background:#111}
+.row{display:grid;gap:10px}
+.row-2{grid-template-columns:1fr 1fr}
+.row-3{grid-template-columns:1fr 1fr 1fr}
+.row-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.row-21{grid-template-columns:2fr 1fr}
+.row-12{grid-template-columns:1fr 2fr}
+
+/* ══════════════════════════════════════════════
+   INPUT METHOD TABS
+══════════════════════════════════════════════ */
+.imt-wrap{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.imt{padding:6px 15px;border-radius:100px;border:1px solid var(--border2);
+  background:transparent;color:var(--muted);font-size:0.76rem;font-weight:700;transition:all 0.18s}
+.imt.active{background:var(--bg3);color:var(--g);border-color:var(--g)}
+.imt:hover{background:var(--bg3);color:var(--text)}
+
+/* ══════════════════════════════════════════════
+   SPOTIFY SEARCH — IMPROVED
+══════════════════════════════════════════════ */
+.search-box-wrap{position:relative;margin-bottom:0}
+.search-box-wrap .si{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none;font-size:1rem}
+.search-box-wrap input{
+  width:100%;background:var(--bg3);border:1.5px solid var(--border2);
+  border-radius:12px;color:var(--text);padding:11px 14px 11px 40px;
+  font-size:0.88rem;outline:none;transition:border-color 0.2s}
+.search-box-wrap input:focus{border-color:var(--g)}
+/* Results stay open — removed auto-close */
+.sr-panel{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:12px;
+  max-height:360px;overflow-y:auto;display:none;margin-top:6px}
+.sr-item{
+  display:flex;gap:12px;align-items:center;padding:11px 14px;
+  cursor:pointer;transition:background 0.15s;border-bottom:1px solid var(--border)}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover{background:var(--bg3)}
+.sri-art{width:42px;height:42px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.sri-info{flex:1;min-width:0}
+.sri-info h4{font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sri-info p{font-size:0.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Add button on the ENTIRE row — visual ＋ still shows */
+.sri-add{
+  background:var(--g);color:#000;border:none;border-radius:50%;
+  width:30px;height:30px;font-size:1.1rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform 0.15s,background 0.15s}
+.sr-item:hover .sri-add{transform:scale(1.1);background:var(--g2)}
+.sr-info-bar{margin-top:6px;font-size:0.72rem;color:var(--muted);display:flex;gap:12px;align-items:center}
+.added-flash{background:rgba(29,185,84,0.12)!important;transition:background 0.4s}
+
+/* ══════════════════════════════════════════════
+   LYRICS HELPER PANEL
+══════════════════════════════════════════════ */
+.lyrics-helper{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:14px}
+.lyrics-helper h3{font-size:0.85rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lyrics-sources{display:flex;flex-wrap:wrap;gap:8px}
+.lyric-src{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:8px;
+  background:var(--bg3);border:1px solid var(--border2);
+  font-size:0.75rem;font-weight:700;color:var(--muted);transition:all 0.18s;text-decoration:none}
+.lyric-src:hover{border-color:var(--g);color:var(--g);text-decoration:none}
+.lyric-src .icon{font-size:1rem}
+.lyric-paste-area{margin-top:12px}
+.lyric-paste-area textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;
+  color:var(--text);padding:10px 12px;font-size:0.82rem;outline:none;
+  resize:vertical;min-height:90px;line-height:1.55;transition:border-color 0.2s}
+.lyric-paste-area textarea:focus{border-color:var(--g)}
+.lyric-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.lyric-clean-hint{font-size:0.7rem;color:var(--muted);flex:1}
+
+/* ══════════════════════════════════════════════
+   SONG ENTRIES LIST
+══════════════════════════════════════════════ */
+#song-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+
+.se{
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:border-color 0.2s;
+  animation:fadeUp 0.25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.se:hover{border-color:var(--border3)}
+.se.drag-over{border-color:var(--g);background:rgba(29,185,84,0.04)}
+
+/* Collapsed header — always visible */
+.se-head{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  cursor:pointer;user-select:none;transition:background 0.15s}
+.se-head:hover{background:var(--bg3)}
+.se-drag{color:var(--muted2);font-size:1.1rem;cursor:grab;padding:0 4px;flex-shrink:0}
+.se-drag:active{cursor:grabbing}
+.se-num{font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:900;color:var(--g);letter-spacing:0.08em;flex-shrink:0}
+.se-title{flex:1;min-width:0}
+.se-title strong{font-size:0.85rem;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.se-title span{font-size:0.7rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.se-pal-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border3);flex-shrink:0}
+.se-toggle{color:var(--muted);font-size:0.75rem;transition:transform 0.2s;flex-shrink:0}
+.se.open .se-toggle{transform:rotate(180deg)}
+.se-actions{display:flex;gap:4px;flex-shrink:0}
+.se-del{background:none;border:none;color:var(--muted2);font-size:0.8rem;padding:3px 6px;
+  border-radius:4px;transition:all 0.15s}
+.se-del:hover{color:var(--red);background:#2a0a0a}
+
+/* Expandable body */
+.se-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.se.open .se-body{display:block}
+.se-body-inner{padding-top:14px;display:flex;flex-direction:column;gap:10px}
+
+/* image upload inline group */
+.img-grp{display:flex;gap:6px}
+.img-grp input{flex:1}
+.img-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:8px 10px;font-size:0.75rem;font-weight:700;
+  white-space:nowrap;transition:all 0.18s;flex-shrink:0}
+.img-btn:hover{border-color:var(--g);color:var(--g)}
+.img-thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;
+  border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0}
+
+/* color picker */
+.pal-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.pal-dot{width:20px;height:20px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:all 0.15s;flex-shrink:0}
+.pal-dot.sel,.pal-dot:hover{border-color:#fff;transform:scale(1.2)}
+.pal-dot[data-pal="cream"],.pal-dot[data-pal="yellow"],.pal-dot[data-pal="blush"]{border-color:#444}
+.pal-dot[data-pal="cream"].sel,.pal-dot[data-pal="yellow"].sel,.pal-dot[data-pal="blush"].sel{border-color:#888}
+
+/* font picker */
+.font-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.font-chip{padding:4px 10px;border-radius:6px;border:1px solid var(--border2);
+  background:var(--bg3);color:var(--muted);font-size:0.8rem;cursor:pointer;transition:all 0.15s}
+.font-chip.sel{border-color:var(--g);color:var(--g);background:rgba(29,185,84,0.08)}
+.font-chip:hover{border-color:var(--border3);color:var(--text)}
+
+/* ══════════════════════════════════════════════
+   PRINT SETTINGS PANEL
+══════════════════════════════════════════════ */
+.settings-panel{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:22px}
+.settings-panel h3{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:800;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.ctrl-sep{width:100%;height:1px;background:var(--border);grid-column:1/-1;margin:2px 0}
+
+/* ══════════════════════════════════════════════
+   ARRANGE GRID
+══════════════════════════════════════════════ */
+.arrange-wrap{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;margin-bottom:20px}
+.arrange-wrap h3{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:800;margin-bottom:12px}
+#arrange-grid{
+  display:grid;gap:8px;min-height:60px;
+  border:1.5px dashed var(--border2);border-radius:10px;padding:10px}
+.arrange-card{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  padding:8px 12px;display:flex;align-items:center;gap:8px;
+  cursor:grab;transition:all 0.15s;user-select:none}
+.arrange-card:active{cursor:grabbing;opacity:0.7;transform:scale(0.98)}
+.arrange-card.drag-src{opacity:0.4;border-style:dashed}
+.arrange-card.drag-over-card{border-color:var(--g);background:rgba(29,185,84,0.06)}
+.ac-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.ac-txt{flex:1;font-size:0.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-num{font-size:0.65rem;color:var(--muted);flex-shrink:0}
+.ac-drag-handle{color:var(--muted2);font-size:0.9rem}
+
+/* ══════════════════════════════════════════════
+   PREVIEW
+══════════════════════════════════════════════ */
+#preview-section{display:none;margin-top:24px}
+.preview-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.preview-bar h2{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800}
+.preview-scroll{overflow-x:auto;padding-bottom:10px}
+
+/* A4 preview shell — fixed width for screen */
+.a4-shell{
+  width:794px;background:#fff;
+  margin:0 auto 24px;border-radius:6px;
+  box-shadow:0 12px 50px rgba(0,0,0,0.7);
+  overflow:hidden}
+/* inner grid varies */
+.a4-inner{display:grid;gap:0}
+
+/* ══════════════════════════════════════════════
+   URL GUIDE BOX
+══════════════════════════════════════════════ */
+.url-guide{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:14px}
+.url-guide h4{font-size:0.82rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.url-steps{display:flex;flex-direction:column;gap:7px}
+.url-step{display:flex;gap:10px;align-items:flex-start}
+.url-step-n{
+  background:var(--g);color:#000;font-weight:900;font-size:0.65rem;
+  width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px}
+.url-step p{font-size:0.75rem;color:var(--muted);line-height:1.5}
+.url-step code{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;
+  padding:1px 5px;font-size:0.7rem;color:var(--g);font-family:monospace}
+
+/* ══════════════════════════════════════════════
+   CARD STYLES (RENDER)
+══════════════════════════════════════════════ */
+/* -- SPOTIFY CANVAS -- */
+.c-spotify{
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  font-family:'Nunito',sans-serif;padding:14px}
+.c-spotify .ct{display:flex;gap:9px;align-items:center;margin-bottom:11px}
+.c-spotify .ca{width:44px;height:44px;border-radius:6px;object-fit:cover;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.4)}
+.c-spotify .cp{width:44px;height:44px;border-radius:6px;background:rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.c-spotify .cm{flex:1;min-width:0}
+.c-spotify .csong{font-weight:900;font-size:0.84rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-spotify .cart{font-size:0.67rem;font-weight:700;opacity:0.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-spotify .cl{flex:1;font-weight:800;font-size:0.78rem;line-height:1.45;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical}
+.c-spotify .cf{margin-top:9px;display:flex;align-items:center;gap:4px}
+.c-spotify .cf svg{width:14px;height:14px}
+.c-spotify .cf span{font-size:0.6rem;font-weight:900;letter-spacing:0.04em}
+.c-spotify .cnote{margin-left:auto;font-size:0.55rem;opacity:0.4}
+
+/* -- POSTER -- */
+.c-poster{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:18px 14px;overflow:hidden}
+.c-poster .pp-art{width:42px;height:42px;border-radius:50%;object-fit:cover;margin-bottom:10px;border:2px solid rgba(255,255,255,0.2)}
+.c-poster .pp-q{font-size:0.88rem;line-height:1.6;flex:1;display:flex;align-items:center}
+.c-poster .pp-line{width:28px;height:2px;background:currentColor;opacity:0.25;margin:10px auto}
+.c-poster .pp-meta{font-family:'Nunito',sans-serif;font-size:0.62rem;font-weight:700;opacity:0.5;letter-spacing:0.08em;text-transform:uppercase}
+
+/* -- ALBUM COVER -- */
+.c-album{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.c-album .ab-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.c-album .ab-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.05) 65%)}
+.c-album .ab-c{position:relative;z-index:1;padding:13px;color:#fff}
+.c-album .ab-ly{font-size:0.72rem;font-weight:700;line-height:1.45;margin-bottom:9px;opacity:0.9;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.c-album .ab-sn{font-weight:900;font-size:0.88rem}
+.c-album .ab-ar{font-size:0.67rem;opacity:0.55}
+
+/* -- MINIMAL -- */
+.c-minimal{display:flex;flex-direction:column;justify-content:space-between;padding:16px;overflow:hidden;position:relative}
+.c-minimal::before{content:'❝';position:absolute;top:6px;right:10px;font-size:3rem;opacity:0.07;font-family:Georgia;pointer-events:none}
+.c-minimal .ml{flex:1;font-size:0.84rem;font-style:italic;line-height:1.6}
+.c-minimal .mf{margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+.c-minimal .ms{font-family:'Nunito',sans-serif;font-size:0.62rem;font-weight:900;letter-spacing:0.06em;text-transform:uppercase}
+.c-minimal .ma{width:26px;height:26px;border-radius:4px;object-fit:cover}
+
+/* -- POLAROID -- */
+.c-polaroid{background:white!important;border-radius:8px!important;
+  padding:9px 9px 28px;display:flex;flex-direction:column;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3)!important}
+.c-polaroid .pa{width:100%;flex:1;object-fit:cover;border-radius:3px;min-height:70px}
+.c-polaroid .pp{flex:1;min-height:70px;background:#eee;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.c-polaroid .psn{font-weight:900;font-size:0.73rem;color:#222;margin-top:7px;text-align:center}
+.c-polaroid .ply{font-size:0.62rem;color:#777;text-align:center;margin-top:3px;line-height:1.4;font-style:italic}
+
+/* ══════════════════════════════════════════════
+   PALETTE COLORS
+══════════════════════════════════════════════ */
+.pc-red     {background:#E84040}
+.pc-tomato  {background:#E76F2A}
+.pc-teal    {background:#2A9D8F}
+.pc-indigo  {background:#3D3B8E}
+.pc-navy    {background:#1a2540}
+.pc-yellow  {background:#F4C542}
+.pc-pink    {background:#E85D99}
+.pc-sage    {background:#7BAE7F}
+.pc-slate   {background:#5C7080}
+.pc-midnight{background:#1a1a2e}
+.pc-cream   {background:#F5E6CC}
+.pc-coal    {background:#232323}
+.pc-forest  {background:#2d4a2d}
+.pc-blush   {background:#f2a0a0}
+.pc-lavender{background:#9b7fd4}
+.pc-ocean   {background:#006994}
+.pc-rose    {background:#c0392b}
+.pc-amber   {background:#d4860a}
+.pc-mint    {background:#3aafa9}
+.pc-plum    {background:#6c3483}
+
+.dt .csong,.dt .cart,.dt .cl,.dt .cf span,.dt .pp-q,.dt .pp-meta,.dt .ml,.dt .ms{color:#fff!important}
+.lt .csong,.lt .cart,.lt .cl,.lt .cf span,.lt .pp-q,.lt .pp-meta,.lt .ml,.lt .ms{color:#111!important}
+.dt .cart,.dt .pp-meta,.lt .cart,.lt .pp-meta{opacity:0.55!important}
+
+/* ══════════════════════════════════════════════
+   FONT FAMILIES for lyrics
+══════════════════════════════════════════════ */
+.ff-nunito   {font-family:'Nunito',sans-serif!important}
+.ff-instrument{font-family:'Instrument Serif',serif!important;font-style:italic}
+.ff-caveat   {font-family:'Caveat',cursive!important}
+.ff-dancing  {font-family:'Dancing Script',cursive!important}
+.ff-pacifico {font-family:'Pacifico',cursive!important}
+.ff-marker   {font-family:'Permanent Marker',cursive!important}
+.ff-kalam    {font-family:'Kalam',cursive!important}
+
+/* ══════════════════════════════════════════════
+   PRINT
+══════════════════════════════════════════════ */
+#print-area{display:none}
+@media print{
+  body>.editor-ui,.topnav,#preview-section .preview-bar,.print-hint-box,
+  #tab-guide,#tab-api,#tab-legal,.tab-content:not(#tab-make){display:none!important}
+  #print-area{display:block!important}
+  body{background:#fff!important;margin:0;padding:0}
+  .print-page{display:grid;page-break-after:always;break-after:page}
+  .print-page:last-child{page-break-after:avoid}
+  /* orientation */
+  .po-portrait  {writing-mode:horizontal-tb}
+  .po-landscape {writing-mode:horizontal-tb}
+}
+@media print and (orientation:portrait){
+  @page{size:A4 portrait;margin:var(--pm,8mm)}
+}
+@media print and (orientation:landscape){
+  @page{size:A4 landscape;margin:var(--pm,8mm)}
+}
+
+/* ══════════════════════════════════════════════
+   HOW-TO CARDS
+══════════════════════════════════════════════ */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.how-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color 0.2s}
+.how-card:hover{border-color:var(--g)}
+.how-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:900;color:var(--g);opacity:0.7;margin-bottom:7px}
+.how-card h3{font-size:0.86rem;font-weight:800;margin-bottom:4px}
+.how-card p{font-size:0.74rem;color:var(--muted);line-height:1.55}
+
+/* ══════════════════════════════════════════════
+   API SETUP
+══════════════════════════════════════════════ */
+.api-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.api-box h3{font-size:0.88rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.api-step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.as-n{background:var(--g);color:#000;font-weight:900;font-size:0.68rem;
+  width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.as-c h4{font-size:0.8rem;font-weight:800;margin-bottom:2px}
+.as-c p{font-size:0.73rem;color:var(--muted);line-height:1.5}
+.as-c code{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;
+  padding:1px 5px;font-size:0.7rem;color:var(--g);font-family:monospace}
+
+/* ══════════════════════════════════════════════
+   LEGAL PAGE
+══════════════════════════════════════════════ */
+.legal-wrap{max-width:760px}
+.legal-wrap h1{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:900;margin-bottom:6px}
+.legal-wrap .sub{font-size:0.8rem;color:var(--muted);margin-bottom:28px}
+.legal-section{margin-bottom:24px}
+.legal-section h2{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;margin-bottom:8px;color:var(--g)}
+.legal-section p,.legal-section li{font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:6px}
+.legal-section ul,.legal-section ol{padding-left:18px}
+.legal-section strong{color:var(--text)}
+.legal-contact{background:var(--bg2);border:1px solid var(--g);border-radius:12px;padding:16px 20px;margin-top:20px}
+.legal-contact h3{font-size:0.9rem;font-weight:800;margin-bottom:6px}
+.legal-contact p{font-size:0.8rem;color:var(--muted)}
+
+/* ══════════════════════════════════════════════
+   TOAST & MISC
+══════════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--bg2);border:1px solid var(--border2);color:var(--text);
+  padding:9px 18px;border-radius:100px;font-size:0.8rem;font-weight:700;
+  z-index:999;transition:transform 0.3s;white-space:nowrap;box-shadow:0 4px 24px rgba(0,0,0,0.5)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--g);color:var(--g)}
+
+.empty-st{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty-st .ei{font-size:2.2rem;margin-bottom:10px}
+.empty-st h3{font-size:0.95rem;color:var(--text);margin-bottom:4px}
+.empty-st p{font-size:0.78rem}
+
+.print-hint-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-top:14px}
+.print-hint-box h4{font-size:0.8rem;font-weight:800;margin-bottom:8px}
+.print-hint-box li{font-size:0.73rem;color:var(--muted);padding:2px 0;padding-left:14px;position:relative}
+.print-hint-box li::before{content:'→';position:absolute;left:0;color:var(--g)}
+
+.tag-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;
+  border:1px solid var(--border2);background:var(--bg3);font-size:0.68rem;font-weight:700;color:var(--muted)}
+.tag-pill.g{border-color:var(--g);color:var(--g);background:rgba(29,185,84,0.07)}
+</style>
+</head>
+<body>
+
+<!-- HIDDEN FILE INPUTS -->
+<input type="file" id="fi-art" accept="image/*">
+<input type="file" id="fi-bg" accept="image/*">
+<input type="file" id="fi-import" accept=".json">
+<!-- PRINT AREA -->
+<div id="print-area"></div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ TOP NAV ═══════════ -->
+<nav class="topnav">
+  <div class="logo">♫ KirtanXCards</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="tab('make',this)">🎵 Make Cards</button>
+    <button class="nav-tab" onclick="tab('guide',this)">📖 How to Use</button>
+    <button class="nav-tab" onclick="tab('api',this)">🎧 Spotify API</button>
+    <button class="nav-tab" onclick="tab('legal',this)">⚖️ Legal</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-ghost btn-sm" onclick="addSong()">＋ Add Song</button>
+    <button class="btn btn-green btn-sm" onclick="generate()">▶ Preview</button>
+    <button class="btn btn-og btn-sm" onclick="exportData()">📤 Export</button>
+    <button class="btn btn-og btn-sm" onclick="importData()">📥 Import</button>
+    <button class="btn btn-og btn-sm" onclick="printCards()">🖨️ Print</button>
+    <span id="data-status" style="font-size:0.7rem;color:var(--muted);margin-left:8px"></span>
+  </div>
+</nav>
+
+<div class="main-wrap">
+
+<!-- ═══════════════════════════════════════════
+     TAB: MAKE CARDS
+═══════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-make">
+
+  <!-- INPUT METHOD -->
+  <div class="sh">
+    <h2>🎵 Add Songs</h2>
+    <span class="badge" id="sc-badge">0 songs</span>
+    <div style="margin-left:auto;display:flex;gap:6px">
+      <button class="btn btn-ghost btn-sm" onclick="clearAll()">🗑 Clear All</button>
+    </div>
+  </div>
+
+  <div class="imt-wrap">
+    <button class="imt active" onclick="im('manual',this)">✏️ Manual</button>
+    <button class="imt" onclick="im('search',this)">🔍 Spotify Search</button>
+    <button class="imt" onclick="im('lyrics',this)">📝 Lyrics Helper</button>
+    <button class="imt" onclick="im('url',this)">🔗 URL Guide</button>
+  </div>
+
+  <!-- MANUAL -->
+  <div id="im-manual">
+    <div id="song-list">
+      <div class="empty-st" id="empty-msg">
+        <div class="ei">🎵</div>
+        <h3>No songs yet</h3>
+        <p>Click "＋ Add Song" or use Spotify Search to get started</p>
+      </div>
+    </div>
+    <button class="btn btn-ghost" onclick="addSong()" style="margin-bottom:8px">＋ Add Song Manually</button>
+  </div>
+
+  <!-- SPOTIFY SEARCH -->
+  <div id="im-search" style="display:none">
+    <div id="api-warn" style="display:none;background:#1f1000;border:1px solid #5a3000;border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:0.78rem;color:#ffaa44">
+      ⚠️ Set up Spotify API credentials in the <strong>Spotify API tab</strong> first.
+      <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="tab('api',document.querySelectorAll('.nav-tab')[2])">Go to API Setup →</button>
+    </div>
+    <div class="search-box-wrap">
+      <span class="si">🔍</span>
+      <input type="text" id="sp-input" placeholder="Search songs, artists, albums... results stay open!" oninput="debounceSp(this.value)">
+    </div>
+    <div class="sr-panel" id="sr-panel"></div>
+    <div class="sr-info-bar">
+      <span id="sr-status" style="color:var(--muted);font-size:0.72rem">Type to search · Click anywhere on a result to add it · Results stay open</span>
+    </div>
+  </div>
+
+  <!-- LYRICS HELPER -->
+  <div id="im-lyrics" style="display:none">
+    <div class="lyrics-helper">
+      <h3>📝 Lyrics Helper — Get lyrics then add to a card</h3>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:12px">Find lyrics on these sites, copy them, paste below, then assign to any song card.</p>
+      <div class="lyrics-sources">
+        <a class="lyric-src" href="https://genius.com" target="_blank"><span class="icon">🟡</span> Genius</a>
+        <a class="lyric-src" href="https://www.azlyrics.com" target="_blank"><span class="icon">🔵</span> AZLyrics</a>
+        <a class="lyric-src" href="https://www.musixmatch.com" target="_blank"><span class="icon">🟠</span> Musixmatch</a>
+        <a class="lyric-src" href="https://www.gaana.com" target="_blank"><span class="icon">🔴</span> Gaana</a>
+        <a class="lyric-src" href="https://www.jiosaavn.com" target="_blank"><span class="icon">🟣</span> JioSaavn</a>
+        <a class="lyric-src" href="https://lyricstranslate.com" target="_blank"><span class="icon">🌐</span> LyricsTranslate</a>
+      </div>
+      <div class="lyric-paste-area">
+        <label style="font-size:0.65rem;font-weight:800;letter-spacing:0.07em;color:var(--muted2);text-transform:uppercase;display:block;margin-bottom:5px">Paste Lyrics Here</label>
+        <textarea id="lyric-paste" placeholder="Paste the full lyrics here, then select which card to assign them to..."></textarea>
+        <div class="lyric-actions">
+          <select id="lyric-target" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:6px 10px;font-size:0.78rem;outline:none">
+            <option value="">— Select card to assign to —</option>
+          </select>
+          <button class="btn btn-green btn-sm" onclick="assignLyrics()">Assign Lyrics →</button>
+          <button class="btn btn-ghost btn-sm" onclick="cleanLyrics()">✂️ Auto-trim to 5 lines</button>
+          <span class="lyric-clean-hint">Tip: 3–6 lines look best on cards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL GUIDE -->
+  <div id="im-url" style="display:none">
+    <div class="url-guide">
+      <h4>🔗 How to Get Image URLs for Album Art</h4>
+      <div class="url-steps">
+        <div class="url-step"><div class="url-step-n">1</div><p><strong>From Spotify Web Player:</strong> Go to <code>open.spotify.com</code> → Find your song → Right-click the album art → <code>Copy image address</code> → Paste in Album Art URL field</p></div>
+        <div class="url-step"><div class="url-step-n">2</div><p><strong>From Google Images:</strong> Search <code>[song name] album cover HD</code> → Right-click any image → <code>Copy image address</code> → URL must end with <code>.jpg</code> or <code>.png</code></p></div>
+        <div class="url-step"><div class="url-step-n">3</div><p><strong>Best option — Upload directly:</strong> Save the album art to your device first → Click the 📁 button next to Album Art field → Choose file. Works 100% reliably, no URL needed.</p></div>
+        <div class="url-step"><div class="url-step-n">4</div><p><strong>From Spotify App (mobile):</strong> Long press song → Share → Copy Link. Then paste the link — the app will extract the track ID and you can use Spotify API search to get the official art.</p></div>
+        <div class="url-step"><div class="url-step-n">5</div><p><strong>Paste data block:</strong> Format as <code>Song Name | Artist | Lyrics line1 / line2 / line3</code> and click Add below:</p></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <input type="text" id="quick-paste-in" placeholder="Song | Artist | line1 / line2 / line3" style="flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 11px;font-size:0.8rem;outline:none">
+        <button class="btn btn-green btn-sm" onclick="quickParse()">Add →</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- PRINT SETTINGS -->
+  <div class="sh"><h2>⚙️ Print & Layout Settings</h2></div>
+  <div class="settings-panel">
+    <div class="settings-grid">
+      <div class="fld">
+        <label>Card Style</label>
+        <select id="s-type">
+          <option value="spotify">Spotify Canvas</option>
+          <option value="poster">Lyric Poster</option>
+          <option value="album">Album Cover</option>
+          <option value="minimal">Minimal Quote</option>
+          <option value="polaroid">Polaroid</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Cards per Page</label>
+        <select id="s-perpage">
+          <option value="1">1 — Full page</option>
+          <option value="2">2 — Large</option>
+          <option value="4">4 — Medium</option>
+          <option value="6" selected>6 — Standard ★</option>
+          <option value="8">8 — Compact</option>
+          <option value="9">9 — Grid</option>
+          <option value="12">12 — Small</option>
+          <option value="16">16 — Tiny</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Orientation</label>
+        <select id="s-orient">
+          <option value="portrait">Portrait A4</option>
+          <option value="landscape">Landscape A4</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Page Margin</label>
+        <select id="s-margin">
+          <option value="0mm">None (bleed edge)</option>
+          <option value="4mm">Minimal — 4mm</option>
+          <option value="8mm" selected>Standard — 8mm ★</option>
+          <option value="12mm">Comfortable — 12mm</option>
+          <option value="20mm">Wide — 20mm</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Card Gap</label>
+        <select id="s-gap">
+          <option value="0px">None</option>
+          <option value="4px">Tiny — 4px</option>
+          <option value="8px" selected>Small — 8px ★</option>
+          <option value="12px">Medium — 12px</option>
+          <option value="16px">Large — 16px</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Card Corner Radius</label>
+        <select id="s-radius">
+          <option value="0px">Square</option>
+          <option value="6px">Slight</option>
+          <option value="12px" selected>Rounded ★</option>
+          <option value="20px">Extra Round</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-og btn-sm" onclick="generate()">▶ Preview Cards</button>
+      <button class="btn btn-green btn-sm" onclick="printCards()">🖨️ Print / Save PDF</button>
+      <span style="font-size:0.72rem;color:var(--muted)">· Enable <strong>Background Graphics</strong> in print dialog · Margins → Minimum</span>
+    </div>
+  </div>
+
+  <!-- ARRANGE -->
+  <div class="arrange-wrap" id="arrange-wrap" style="display:none">
+    <h3>🔀 Arrange Card Order <span style="font-family:'Nunito';font-weight:400;font-size:0.75rem;color:var(--muted);margin-left:6px">Drag to reorder</span></h3>
+    <div id="arrange-grid"></div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div id="preview-section">
+    <div class="preview-bar">
+      <h2>📄 Preview</h2>
+      <span id="prev-info" class="badge"></span>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="closePrev()">✕</button>
+        <button class="btn btn-green btn-sm" onclick="printCards()">🖨️ Print / PDF</button>
+      </div>
+    </div>
+    <div class="preview-scroll" id="preview-container"></div>
+    <div class="print-hint-box">
+      <h4>🖨️ Print Tips for Best Results</h4>
+      <ul>
+        <li>Turn ON <strong>Background Graphics / Colors</strong> in your print dialog</li>
+        <li>Set Margins to <strong>Minimum or None</strong></li>
+        <li>Scale: <strong>100%</strong> · Paper: <strong>A4</strong></li>
+        <li>For wall art: Use <strong>photo paper</strong> — ₹10–30/page at local shop</li>
+        <li>For gift cards: Cut with scissors or guillotine cutter after printing</li>
+        <li>Laminate at local shop: ₹5–10/card for durability</li>
+        <li>Portrait = standard, Landscape = wider cards (good for lyrics)</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /tab-make -->
+
+
+<!-- ═══════════════════════════════════════════
+     TAB: HOW TO USE
+═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-guide">
+  <div class="sh"><h2>📖 How to Use KirtanXCards</h2></div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-n">01</div><h3>Add Songs</h3><p>Use Manual to type everything, Spotify Search to auto-fill art + info, or paste a quick "Song | Artist | Lyrics" block via URL Guide.</p></div>
+    <div class="how-card"><div class="how-n">02</div><h3>Get Lyrics</h3><p>Use the Lyrics Helper tab to open Genius, AZLyrics etc. Paste lyrics, trim to 3–6 lines, assign to your card. Handwriting fonts available!</p></div>
+    <div class="how-card"><div class="how-n">03</div><h3>Add Images</h3><p>Upload album art from your phone/PC using the 📁 button — most reliable. Or paste image URL from Spotify Web Player or Google Images.</p></div>
+    <div class="how-card"><div class="how-n">04</div><h3>Pick Style</h3><p>5 card types: Spotify Canvas, Lyric Poster, Album Cover, Minimal Quote, Polaroid. Mix and match fonts (including handwriting!) and 20 color palettes.</p></div>
+    <div class="how-card"><div class="how-n">05</div><h3>Arrange Order</h3><p>After adding songs, drag cards in the Arrange panel to set the exact print order before generating your A4 sheet.</p></div>
+    <div class="how-card"><div class="how-n">06</div><h3>Print</h3><p>Hit Print/PDF → Enable Background Graphics → A4 paper → Save as PDF. Take PDF to local shop. ₹10–30/page.</p></div>
+    <div class="how-card"><div class="how-n">07</div><h3>Export/Import</h3><p>Save your song collection as JSON file with custom name. Import to restore or share collections. Images need re-uploading after import.</p></div>
+  </div>
+
+  <hr class="div">
+  <div class="sh"><h2>🖼️ Card Types</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:20px">
+    <div class="api-box" style="margin:0"><h3>🟥 Spotify Canvas</h3><p style="font-size:0.76rem;color:var(--muted);line-height:1.6">Bold color background matching Spotify's style. Album art + song top, big bold lyrics center, Spotify logo bottom. Best for wall art.</p></div>
+    <div class="api-box" style="margin:0"><h3>📜 Lyric Poster</h3><p style="font-size:0.76rem;color:var(--muted);line-height:1.6">Editorial, centered italic serif style. Perfect for framing. Use handwriting fonts for a personal touch.</p></div>
+    <div class="api-box" style="margin:0"><h3>🎨 Album Cover</h3><p style="font-size:0.76rem;color:var(--muted);line-height:1.6">Your uploaded photo as full background with gradient overlay. Lyrics and song name on top. Most cinematic.</p></div>
+    <div class="api-box" style="margin:0"><h3>✨ Minimal Quote</h3><p style="font-size:0.76rem;color:var(--muted);line-height:1.6">Clean and literary. Big quote mark, italic lyrics, song/artist at bottom. Great as bookmarks.</p></div>
+    <div class="api-box" style="margin:0"><h3>📷 Polaroid</h3><p style="font-size:0.76rem;color:var(--muted);line-height:1.6">Classic white polaroid frame. Album art top, song + lyric snippet below. Cute for pocket gifts.</p></div>
+  </div>
+
+  <hr class="div">
+  <div class="sh"><h2>💡 Printing Tips</h2></div>
+  <div class="api-box">
+    <div class="api-step"><div class="as-n">💰</div><div class="as-c"><h4>Print Cheap in India</h4><p>Say "A4 photo sheet, full color, background graphics". ₹10–30/page. Cut 6 cards = ₹2–5/card. Laminate for ₹5 extra. Total: under ₹10/card.</p></div></div>
+    <div class="api-step"><div class="as-n">🎨</div><div class="as-c"><h4>Best Paper Types</h4><p>Glossy photo paper for vibrant Spotify-style cards. Matte for minimal/poster style. Regular A4 works too for test prints.</p></div></div>
+    <div class="api-step"><div class="as-n">✂️</div><div class="as-c"><h4>Cutting Neatly</h4><p>Print guides: use 8mm margin setting and align cards to that. Paper cutter / guillotine gives best edges. Scissors work fine too.</p></div></div>
+    <div class="api-step"><div class="as-n">🎁</div><div class="as-c"><h4>Gift Ideas</h4><p>Hole punch corner + ribbon = music bookmark. Frame an A5 lyric poster. Stick on wall in a constellation. Attach to birthday gifts instead of tags.</p></div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TAB: SPOTIFY API
+═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-api">
+  <div class="sh"><h2>🎧 Spotify API Setup</h2><span class="badge green">Free</span></div>
+
+  <div class="api-box" style="border-color:var(--g)">
+    <h3>What you get</h3>
+    <p style="font-size:0.76rem;color:var(--muted);line-height:1.6;margin-bottom:10px">Search any song → auto-fills name, artist, and album art. 100% free. No credit card. 5 minutes setup.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="tag-pill g">✓ Auto album art</span>
+      <span class="tag-pill g">✓ Song + artist autofill</span>
+      <span class="tag-pill g">✓ 100% free</span>
+      <span class="tag-pill g">✓ No login required</span>
+      <span class="tag-pill g">✓ Credentials stay in your browser</span>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="api-box">
+    <h3>📋 Step-by-Step</h3>
+    <div class="api-step"><div class="as-n">1</div><div class="as-c"><h4>Go to Spotify Developer Dashboard</h4><p>Visit <a href="https://developer.spotify.com/dashboard" target="_blank">developer.spotify.com/dashboard</a> → Log in with your regular Spotify account (free or paid)</p></div></div>
+    <div class="api-step"><div class="as-n">2</div><div class="as-c"><h4>Create an App</h4><p>Click <strong>"Create app"</strong> → Fill:<br>
+    • App name: <code>KirtanXCards</code><br>
+    • Description: <code>Personal song card maker</code><br>
+    • Redirect URI: <code>https://kirtanxcards.vercel.app</code> <em style="color:var(--g);font-size:0.68rem">(use your deployed URL)</em><br>
+    • Check: <code>Web API</code> → Agree → <strong>Save</strong></p></div></div>
+    <div class="api-step"><div class="as-n">3</div><div class="as-c"><h4>Copy Your Credentials</h4><p>Inside your app → Click <strong>Settings</strong> → Copy <code>Client ID</code> → Click "View client secret" → Copy <code>Client Secret</code></p></div></div>
+    <div class="api-step"><div class="as-n">4</div><div class="as-c"><h4>Paste Below and Save</h4><p>Enter both below → Save & Connect → Done! Credentials stored only in your browser, never sent anywhere else.</p></div></div>
+
+    <div class="row row-2" style="margin-top:14px">
+      <div class="fld"><label>Client ID</label><input type="text" id="sp-id" placeholder="Paste Client ID"></div>
+      <div class="fld"><label>Client Secret</label><input type="password" id="sp-sec" placeholder="Paste Client Secret"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-green btn-sm" onclick="saveCreds()">💾 Save & Connect</button>
+      <button class="btn btn-ghost btn-sm" onclick="testCreds()">🧪 Test Connection</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearCreds()">🗑 Clear</button>
+      <span id="api-st" style="font-size:0.76rem;color:var(--muted)"></span>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+  <div class="api-box">
+    <h3>🔒 Security & Privacy</h3>
+    <div class="api-step"><div class="as-n">🔐</div><div class="as-c"><h4>Fully local</h4><p>Your Client ID and Secret are stored in <code>localStorage</code> — only in your browser. They are sent directly to Spotify's API server, nowhere else.</p></div></div>
+    <div class="api-step"><div class="as-n">⚡</div><div class="as-c"><h4>Auto token refresh</h4><p>Spotify access tokens expire every 60 min. This tool auto-refreshes using your saved credentials silently.</p></div></div>
+    <div class="api-step"><div class="as-n">❓</div><div class="as-c"><h4>Troubleshooting</h4><p>Search not working? 1) Double-check Client ID + Secret (no spaces). 2) Make sure Redirect URI is exactly <code>http://localhost:3000</code>. 3) Click "Test Connection".</p></div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TAB: LEGAL
+═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-legal">
+<div class="legal-wrap">
+
+  <h1>⚖️ Legal & Terms</h1>
+  <p class="sub">KirtanXCards · Last updated: 2025 · Contact: <a href="mailto:kirtankumarkori@gmail.com">kirtankumarkori@gmail.com</a></p>
+
+  <div class="legal-section">
+    <h2>1. About KirtanXCards</h2>
+    <p>KirtanXCards is a personal, non-commercial tool created by <strong>Kirtan Kumar Kori</strong> for the purpose of creating printable song lyric cards for personal use — including wall art, pocket gifts, and room decoration. This tool is provided as-is, free of charge, for personal enjoyment of music.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>2. Copyright & Intellectual Property</h2>
+    <p><strong>Lyrics are copyrighted.</strong> All song lyrics belong to their respective artists, songwriters, and music publishers. KirtanXCards does not store, host, distribute, or reproduce any lyrics.</p>
+    <ul>
+      <li>You are responsible for any lyrics you enter into this tool.</li>
+      <li>Cards generated are for <strong>personal, non-commercial use only.</strong></li>
+      <li>Do <strong>not</strong> sell or commercially distribute cards made with this tool that contain copyrighted lyrics or artwork.</li>
+      <li>Do <strong>not</strong> claim ownership of lyrics, album artwork, or artist imagery.</li>
+      <li>Spotify, Genius, and other platform names/logos belong to their respective owners.</li>
+    </ul>
+    <p>This tool does not reproduce or store any third-party content — it only renders content you manually enter or images you upload.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>3. Spotify API Usage</h2>
+    <p>This tool optionally integrates with the <strong>Spotify Web API</strong> using your own developer credentials. Your credentials are stored only in your browser's localStorage and used solely to fetch publicly available track metadata (song name, artist, album art) from Spotify's servers.</p>
+    <ul>
+      <li>This tool complies with <a href="https://developer.spotify.com/terms" target="_blank">Spotify's Developer Terms of Service</a>.</li>
+      <li>No Spotify user account data is accessed or stored.</li>
+      <li>Album artwork fetched via API belongs to respective rights holders.</li>
+    </ul>
+  </div>
+
+  <div class="legal-section">
+    <h2>4. No Duplication / No Resale</h2>
+    <p>You may <strong>not</strong>:</p>
+    <ul>
+      <li>Redistribute, resell, or commercially monetize this tool or its source code without written permission.</li>
+      <li>Clone or replicate this tool as your own product.</li>
+      <li>Use the "KirtanXCards" name or branding for derivative products.</li>
+      <li>Sell printed cards made from this tool for commercial profit.</li>
+    </ul>
+    <p>You <strong>may</strong>:</p>
+    <ul>
+      <li>Use this tool freely for personal use.</li>
+      <li>Print cards for personal gifts to friends and family (non-commercial).</li>
+      <li>Share a link to this tool with others.</li>
+    </ul>
+  </div>
+
+  <div class="legal-section">
+    <h2>5. Disclaimer of Warranty</h2>
+    <p>KirtanXCards is provided <strong>"as is"</strong> without any warranties, express or implied. The creator is not responsible for any printing costs, data loss, or issues arising from use of this tool. Use at your own discretion.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>6. Privacy</h2>
+    <p>This tool runs entirely in your browser. <strong>No data you enter is sent to any server</strong> (except Spotify's API if you use that feature with your own credentials). No analytics, no tracking, no cookies.</p>
+  </div>
+
+  <div class="legal-contact">
+    <h3>📧 Contact</h3>
+    <p>For questions, permissions, or takedown requests:<br>
+    <strong>Kirtan Kumar Kori</strong><br>
+    Email: <a href="mailto:kirtankumarkori@gmail.com">kirtankumarkori@gmail.com</a><br>
+    Please allow 3–7 business days for a response.</p>
+  </div>
+
+</div>
+</div><!-- /tab-legal -->
+
+</div><!-- /main-wrap -->
+
+
+<script>
+/* ══════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════ */
+let songs = [];
+let SC = 0; // counter for unique IDs
+let spTok = null, spTokExp = 0;
+let searchTmr = null;
+let fileTarget = null;
+let dragSrcId = null;
+
+const PALS = [
+  {id:'red',hex:'#E84040',dark:false},{id:'tomato',hex:'#E76F2A',dark:false},
+  {id:'teal',hex:'#2A9D8F',dark:true},{id:'indigo',hex:'#3D3B8E',dark:true},
+  {id:'navy',hex:'#1a2540',dark:true},{id:'yellow',hex:'#F4C542',dark:false},
+  {id:'pink',hex:'#E85D99',dark:false},{id:'sage',hex:'#7BAE7F',dark:false},
+  {id:'slate',hex:'#5C7080',dark:true},{id:'midnight',hex:'#1a1a2e',dark:true},
+  {id:'cream',hex:'#F5E6CC',dark:false},{id:'coal',hex:'#232323',dark:true},
+  {id:'forest',hex:'#2d4a2d',dark:true},{id:'blush',hex:'#f2a0a0',dark:false},
+  {id:'lavender',hex:'#9b7fd4',dark:true},{id:'ocean',hex:'#006994',dark:true},
+  {id:'rose',hex:'#c0392b',dark:true},{id:'amber',hex:'#d4860a',dark:false},
+  {id:'mint',hex:'#3aafa9',dark:true},{id:'plum',hex:'#6c3483',dark:true},
+];
+const FONTS = [
+  {id:'nunito',label:'Nunito',css:"'Nunito',sans-serif"},
+  {id:'instrument',label:'Italic Serif',css:"'Instrument Serif',serif"},
+  {id:'caveat',label:'✍ Caveat',css:"'Caveat',cursive"},
+  {id:'dancing',label:'💃 Dancing Script',css:"'Dancing Script',cursive"},
+  {id:'kalam',label:'🖊 Kalam',css:"'Kalam',cursive"},
+  {id:'marker',label:'🖍 Marker',css:"'Permanent Marker',cursive"},
+  {id:'pacifico',label:'🌊 Pacifico',css:"'Pacifico',cursive"},
+];
+function getPal(id){return PALS.find(p=>p.id===id)||PALS[0]}
+function getFont(id){return FONTS.find(f=>f.id===id)||FONTS[0]}
+
+/* ══════════════════════════════════════════════
+   TABS
+══════════════════════════════════════════════ */
+function tab(t, btn) {
+  document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  if(btn) btn.classList.add('active');
+  else document.querySelectorAll('.nav-tab').forEach(b=>{if(b.onclick&&b.onclick.toString().includes("'"+t+"'"))b.classList.add('active')});
+}
+
+/* ══════════════════════════════════════════════
+   INPUT METHODS
+══════════════════════════════════════════════ */
+function im(m, btn) {
+  document.querySelectorAll('.imt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['manual','search','lyrics','url'].forEach(x=>document.getElementById('im-'+x).style.display=x===m?'block':'none');
+  if(m==='search') checkApiWarn();
+  if(m==='lyrics') refreshLyricTargets();
+}
+
+function checkApiWarn(){
+  document.getElementById('api-warn').style.display = localStorage.getItem('sp_client_id') ? 'none' : 'block';
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+function toast(msg, ok=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(ok?' ok':'');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ══════════════════════════════════════════════
+   SONG MANAGEMENT
+══════════════════════════════════════════════ */
+function addSong(d={}){
+  SC++;
+  const id=SC;
+  const pal=d.palette||PALS[songs.length%PALS.length].id;
+  const s={id,song:d.song||'',artist:d.artist||'',lyrics:d.lyrics||'',
+    artUrl:d.artUrl||'',artData:d.artData||'',
+    bgUrl:d.bgUrl||'',bgData:d.bgData||'',
+    palette:pal, fontId:'nunito', note:d.note||''};
+  songs.push(s);
+  document.getElementById('empty-msg') && document.getElementById('empty-msg').remove();
+  renderEntry(s);
+  updateBadge(); updateArrange(); refreshLyricTargets();
+  // scroll to new entry
+  setTimeout(()=>{
+    const el=document.getElementById('se-'+id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },100);
+}
+
+function renderEntry(s){
+  const pal=getPal(s.palette);
+  const el=document.createElement('div');
+  el.className='se open';
+  el.id='se-'+s.id;
+  el.draggable=true;
+  el.addEventListener('dragstart',e=>onDragStart(e,s.id));
+  el.addEventListener('dragover',e=>onDragOver(e,s.id));
+  el.addEventListener('drop',e=>onDrop(e,s.id));
+  el.addEventListener('dragend',onDragEnd);
+
+  const palDots=PALS.map(p=>`<div class="pal-dot${s.palette===p.id?' sel':''}" data-pal="${p.id}"
+    style="background:${p.hex}" onclick="setPal(${s.id},'${p.id}',this)" title="${p.id}"></div>`).join('');
+
+  const fontChips=FONTS.map(f=>`<div class="font-chip${s.fontId===f.id?' sel':''}"
+    onclick="setFont(${s.id},'${f.id}',this)" style="font-family:${f.css}">${f.label}</div>`).join('');
+
+  const artSrc=s.artData||s.artUrl;
+
+  el.innerHTML=`
+  <div class="se-head" onclick="toggleSe(${s.id})">
+    <span class="se-drag" draggable="false" title="Drag to reorder">⠿</span>
+    <span class="se-num">CARD ${String(s.id).padStart(2,'0')}</span>
+    <div class="se-title">
+      <strong id="se-title-${s.id}">${s.song||'Untitled Song'}</strong>
+      <span id="se-sub-${s.id}">${s.artist||'—'}</span>
+    </div>
+    <div class="se-pal-dot" id="se-dot-${s.id}" style="background:${pal.hex}"></div>
+    <div class="se-actions">
+      <button class="se-del" onclick="event.stopPropagation();delSong(${s.id})" title="Remove">✕</button>
+    </div>
+    <span class="se-toggle">▾</span>
+  </div>
+  <div class="se-body">
+    <div class="se-body-inner">
+      <div class="row row-2">
+        <div class="fld">
+          <label>Song Name</label>
+          <input type="text" value="${esc(s.song)}" placeholder="e.g. Co2"
+            oninput="upd(${s.id},'song',this.value);document.getElementById('se-title-${s.id}').textContent=this.value||'Untitled Song'">
+        </div>
+        <div class="fld">
+          <label>Artist</label>
+          <input type="text" value="${esc(s.artist)}" placeholder="e.g. Prateek Kuhad"
+            oninput="upd(${s.id},'artist',this.value);document.getElementById('se-sub-${s.id}').textContent=this.value||'—'">
+        </div>
+      </div>
+      <div class="fld">
+        <label>Lyrics (3–6 lines ideal)</label>
+        <textarea placeholder="Paste your favourite lines here..." id="ly-${s.id}"
+          oninput="upd(${s.id},'lyrics',this.value)">${esc(s.lyrics)}</textarea>
+      </div>
+      <div class="row row-2">
+        <div class="fld">
+          <label>Album Art (URL or Upload)</label>
+          <div class="img-grp">
+            <input type="text" id="art-url-${s.id}" value="${esc(s.artUrl)}" placeholder="https://... or upload →"
+              oninput="upd(${s.id},'artUrl',this.value)">
+            <button class="img-btn" onclick="trigUp('art',${s.id})">📁 Upload</button>
+          </div>
+          ${artSrc?`<img class="img-thumb" src="${artSrc}" style="margin-top:6px" title="Click to remove" onclick="upd(${s.id},'artData','');upd(${s.id},'artUrl','');this.remove();document.getElementById('art-url-${s.id}').value=''">`:``}
+        </div>
+        <div class="fld">
+          <label>Background Image (for Album Cover type)</label>
+          <div class="img-grp">
+            <input type="text" id="bg-url-${s.id}" value="${esc(s.bgUrl)}" placeholder="https://... or upload →"
+              oninput="upd(${s.id},'bgUrl',this.value)">
+            <button class="img-btn" onclick="trigUp('bg',${s.id})">📁 Upload</button>
+          </div>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="fld">
+          <label>Lyrics Font / Handwriting Style</label>
+          <div class="font-grid">${fontChips}</div>
+        </div>
+        <div class="fld">
+          <label>Card Color (${PALS.length} options)</label>
+          <div class="pal-grid">${palDots}</div>
+        </div>
+      </div>
+      <div class="fld">
+        <label>Footer Note (optional — small text on card)</label>
+        <input type="text" value="${esc(s.note)}" placeholder="e.g. favourite song 2024"
+          oninput="upd(${s.id},'note',this.value)">
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('song-list').appendChild(el);
+}
+
+function toggleSe(id){
+  const el=document.getElementById('se-'+id);
+  if(el) el.classList.toggle('open');
+}
+
+function upd(id,k,v){const s=songs.find(s=>s.id===id);if(s)s[k]=v}
+
+function setPal(id,pal,dot){
+  upd(id,'palette',pal);
+  dot.closest('.pal-grid').querySelectorAll('.pal-dot').forEach(d=>d.classList.remove('sel'));
+  dot.classList.add('sel');
+  document.getElementById('se-dot-'+id).style.background=getPal(pal).hex;
+}
+
+function setFont(id,fid,chip){
+  upd(id,'fontId',fid);
+  chip.closest('.font-grid').querySelectorAll('.font-chip').forEach(c=>c.classList.remove('sel'));
+  chip.classList.add('sel');
+}
+
+function delSong(id){
+  songs=songs.filter(s=>s.id!==id);
+  const el=document.getElementById('se-'+id);
+  if(el){el.style.transition='all 0.2s';el.style.opacity='0';el.style.transform='scale(0.96)';setTimeout(()=>el.remove(),200)}
+  updateBadge(); updateArrange(); refreshLyricTargets();
+  if(!songs.length) document.getElementById('song-list').innerHTML='<div class="empty-st" id="empty-msg"><div class="ei">🎵</div><h3>No songs yet</h3><p>Click "＋ Add Song" to get started</p></div>';
+}
+
+function clearAll(){
+  if(songs.length&&!confirm('Clear all songs?')) return;
+  songs=[];SC=0;
+  document.getElementById('song-list').innerHTML='<div class="empty-st" id="empty-msg"><div class="ei">🎵</div><h3>No songs yet</h3><p>Click "＋ Add Song" to get started</p></div>';
+  updateBadge();updateArrange();refreshLyricTargets();
+}
+
+function updateBadge(){
+  document.getElementById('sc-badge').textContent=`${songs.length} song${songs.length!==1?'s':''}`;
+}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+
+/* ══════════════════════════════════════════════
+   DRAG & DROP ARRANGE
+══════════════════════════════════════════════ */
+function onDragStart(e,id){dragSrcId=id;e.dataTransfer.effectAllowed='move';setTimeout(()=>e.target.classList.add('drag-src'),0)}
+function onDragOver(e,id){e.preventDefault();e.dataTransfer.dropEffect='move';
+  document.querySelectorAll('.se').forEach(el=>el.classList.remove('drag-over'));
+  if(id!==dragSrcId)document.getElementById('se-'+id)?.classList.add('drag-over')}
+function onDrop(e,id){
+  e.preventDefault();
+  if(dragSrcId===id)return;
+  const si=songs.findIndex(s=>s.id===dragSrcId);
+  const ti=songs.findIndex(s=>s.id===id);
+  if(si<0||ti<0)return;
+  const [moved]=songs.splice(si,1);songs.splice(ti,0,moved);
+  // re-render song list preserving data
+  const list=document.getElementById('song-list');
+  songs.forEach(s=>{const el=document.getElementById('se-'+s.id);if(el)list.appendChild(el)});
+  updateArrange();toast('Reordered!',true);
+}
+function onDragEnd(){
+  dragSrcId=null;
+  document.querySelectorAll('.se').forEach(el=>el.classList.remove('drag-over','drag-src'));
+}
+
+function updateArrange(){
+  const wrap=document.getElementById('arrange-wrap');
+  const grid=document.getElementById('arrange-grid');
+  if(!songs.length){wrap.style.display='none';return}
+  wrap.style.display='block';
+  const perPage=parseInt(document.getElementById('s-perpage').value)||6;
+  const cols=Math.min({1:1,2:2,4:2,6:3,8:4,9:3,12:4,16:4}[perPage]||3,songs.length);
+  grid.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  grid.innerHTML=songs.map((s,i)=>{
+    const pal=getPal(s.palette);
+    return `<div class="arrange-card" id="ac-${s.id}" draggable="true"
+      ondragstart="acDragStart(event,${s.id})" ondragover="acOver(event,${s.id})" ondrop="acDrop(event,${s.id})" ondragend="acEnd()">
+      <span class="ac-drag-handle">⠿</span>
+      <div class="ac-dot" style="background:${pal.hex}"></div>
+      <span class="ac-txt">${s.song||'Untitled'}</span>
+      <span class="ac-num">${i+1}</span>
+    </div>`;
+  }).join('');
+}
+let acSrc=null;
+function acDragStart(e,id){acSrc=id;e.dataTransfer.effectAllowed='move'}
+function acOver(e,id){e.preventDefault();document.querySelectorAll('.arrange-card').forEach(c=>c.classList.remove('drag-over-card'));if(id!==acSrc)document.getElementById('ac-'+id)?.classList.add('drag-over-card')}
+function acDrop(e,id){
+  e.preventDefault();if(acSrc===id)return;
+  const si=songs.findIndex(s=>s.id===acSrc);const ti=songs.findIndex(s=>s.id===id);
+  if(si<0||ti<0)return;
+  const[m]=songs.splice(si,1);songs.splice(ti,0,m);
+  const list=document.getElementById('song-list');
+  songs.forEach(s=>{const el=document.getElementById('se-'+s.id);if(el)list.appendChild(el)});
+  updateArrange();
+}
+function acEnd(){acSrc=null;document.querySelectorAll('.arrange-card').forEach(c=>c.classList.remove('drag-over-card'))}
+
+/* ══════════════════════════════════════════════
+   IMAGE UPLOAD
+══════════════════════════════════════════════ */
+function trigUp(type,songId){fileTarget={type,songId};document.getElementById('fi-'+type).click()}
+['art','bg'].forEach(t=>{
+  document.getElementById('fi-'+t).addEventListener('change',function(e){
+    const f=e.target.files[0];if(!f||!fileTarget)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      const d=ev.target.result;
+      const{type,songId}=fileTarget;
+      const s=songs.find(s=>s.id===songId);if(!s)return;
+      if(type==='art'){s.artData=d;s.artUrl='';
+        const inp=document.getElementById('art-url-'+songId);
+        if(inp)inp.value='📷 Uploaded image';
+        // show thumb
+        const grp=inp?.parentElement;
+        const old=grp?.parentElement?.querySelector('.img-thumb');if(old)old.remove();
+        if(grp){const img=document.createElement('img');img.className='img-thumb';
+          img.src=d;img.style.marginTop='6px';img.title='Click to remove';
+          img.onclick=()=>{upd(songId,'artData','');upd(songId,'artUrl','');img.remove();if(inp)inp.value=''};
+          grp.parentElement.appendChild(img);}
+      }
+      if(type==='bg'){s.bgData=d;s.bgUrl='';
+        const inp=document.getElementById('bg-url-'+songId);if(inp)inp.value='📷 Uploaded image';}
+      toast('Image uploaded!',true);
+    };
+    r.readAsDataURL(f);this.value='';
+  });
+});
+
+/* ══════════════════════════════════════════════
+   LYRICS HELPER
+══════════════════════════════════════════════ */
+function refreshLyricTargets(){
+  const sel=document.getElementById('lyric-target');
+  if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">— Select card to assign to —</option>'+
+    songs.map(s=>`<option value="${s.id}">${s.song||'Card '+s.id} — ${s.artist||'—'}</option>`).join('');
+  sel.value=cur;
+}
+
+function assignLyrics(){
+  const raw=document.getElementById('lyric-paste').value.trim();
+  const tid=parseInt(document.getElementById('lyric-target').value);
+  if(!raw){toast('Paste some lyrics first');return}
+  if(!tid){toast('Select a card to assign to');return}
+  const s=songs.find(s=>s.id===tid);if(!s)return;
+  s.lyrics=raw;
+  const ta=document.getElementById('ly-'+tid);if(ta)ta.value=raw;
+  toast('Lyrics assigned to '+s.song,true);
+}
+
+function cleanLyrics(){
+  const ta=document.getElementById('lyric-paste');
+  const lines=ta.value.split('\n').map(l=>l.trim()).filter(l=>l&&!l.match(/^\[.*\]$/)).slice(0,5);
+  ta.value=lines.join('\n');
+  toast('Trimmed to '+lines.length+' lines',true);
+}
+
+/* ══════════════════════════════════════════════
+   QUICK PARSE
+══════════════════════════════════════════════ */
+function quickParse(){
+  const raw=document.getElementById('quick-paste-in').value.trim();
+  if(!raw)return;
+  const[song,artist,...rest]=raw.split('|').map(s=>s.trim());
+  const lyrics=(rest.join(' ')).replace(/\//g,'\n');
+  addSong({song:song||'',artist:artist||'',lyrics});
+  document.getElementById('quick-paste-in').value='';
+  toast('Song added!',true);
+}
+
+/* ══════════════════════════════════════════════
+   SPOTIFY API
+══════════════════════════════════════════════ */
+function saveCreds(){
+  const id=document.getElementById('sp-id').value.trim();
+  const sec=document.getElementById('sp-sec').value.trim();
+  if(!id||!sec){toast('Enter both Client ID and Secret');return}
+  localStorage.setItem('sp_client_id',id);localStorage.setItem('sp_client_secret',sec);
+  spTok=null;spTokExp=0;
+  toast('Credentials saved!',true);
+  document.getElementById('api-st').textContent='✓ Saved';
+}
+function clearCreds(){
+  localStorage.removeItem('sp_client_id');localStorage.removeItem('sp_client_secret');
+  spTok=null;spTokExp=0;
+  document.getElementById('sp-id').value='';document.getElementById('sp-sec').value='';
+  document.getElementById('api-st').textContent='';toast('Credentials cleared');
+}
+async function getSpTok(){
+  if(spTok&&Date.now()<spTokExp)return spTok;
+  const id=localStorage.getItem('sp_client_id');
+  const sec=localStorage.getItem('sp_client_secret');
+  if(!id||!sec)throw new Error('No credentials saved');
+  const r=await fetch('https://accounts.spotify.com/api/token',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded','Authorization':'Basic '+btoa(id+':'+sec)},
+    body:'grant_type=client_credentials'
+  });
+  if(!r.ok)throw new Error('Auth failed ('+r.status+') — check credentials');
+  const d=await r.json();spTok=d.access_token;spTokExp=Date.now()+(d.expires_in-60)*1000;return spTok;
+}
+async function testCreds(){
+  const st=document.getElementById('api-st');st.textContent='⏳ Testing...';
+  try{await getSpTok();st.textContent='✅ Connected!';st.style.color='var(--g)';toast('Spotify connected!',true)}
+  catch(e){st.textContent='❌ '+e.message;st.style.color='var(--red)';toast('Failed: '+e.message)}
+}
+
+function debounceSp(q){
+  clearTimeout(searchTmr);
+  if(q.length<2){document.getElementById('sr-panel').style.display='none';return}
+  document.getElementById('sr-status').textContent='⏳ Searching...';
+  searchTmr=setTimeout(()=>doSearch(q),420);
+}
+
+async function doSearch(q){
+  const panel=document.getElementById('sr-panel');
+  panel.style.display='block';panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">🔍 Searching Spotify...</div>';
+  try{
+    const tok=await getSpTok();
+    const r=await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=10`,
+      {headers:{'Authorization':'Bearer '+tok}});
+    const d=await r.json();
+    if(!d.tracks?.items?.length){panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">No results found</div>';document.getElementById('sr-status').textContent='No results';return}
+    // STAYS OPEN — click adds without closing
+    panel.innerHTML=d.tracks.items.map(t=>{
+      const art=t.album.images[1]?.url||t.album.images[0]?.url||'';
+      const dataStr=JSON.stringify({song:t.name,artist:t.artists.map(a=>a.name).join(', '),artUrl:art}).replace(/"/g,'&quot;');
+      return `<div class="sr-item" onclick="addFromSp('${dataStr}',this)" title="Click to add this song">
+        ${art?`<img class="sri-art" src="${art}" alt="">`:`<div class="sri-art" style="background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🎵</div>`}
+        <div class="sri-info"><h4>${t.name}</h4><p>${t.artists.map(a=>a.name).join(', ')} · ${t.album.name}</p></div>
+        <button class="sri-add" onclick="event.stopPropagation();addFromSp('${dataStr}',this.closest('.sr-item'))">＋</button>
+      </div>`;
+    }).join('');
+    document.getElementById('sr-status').textContent=`${d.tracks.items.length} results · Click anywhere on a row to add · Search stays open`;
+  }catch(e){
+    panel.innerHTML=`<div style="padding:14px;text-align:center;color:var(--red);font-size:0.8rem">Error: ${e.message}</div>`;
+    document.getElementById('sr-status').textContent='Error — check API setup';
+  }
+}
+
+function addFromSp(dataStr, rowEl){
+  let data;try{data=JSON.parse(dataStr.replace(/&quot;/g,'"'))}catch{return}
+  addSong({song:data.song,artist:data.artist,artUrl:data.artUrl,lyrics:''});
+  // Flash the row green instead of removing it — stays open!
+  if(rowEl){rowEl.classList.add('added-flash');setTimeout(()=>rowEl.classList.remove('added-flash'),600)}
+  toast(`Added: ${data.song}`,true);
+}
+
+/* ══════════════════════════════════════════════
+   CARD BUILDERS
+══════════════════════════════════════════════ */
+const spSVG=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`;
+
+function artEl(s,cls,ph){
+  const src=s.artData||s.artUrl;
+  return src?`<img class="${cls}" src="${src}" alt="" onerror="this.style.display='none'">`:`<div class="${ph}">🎵</div>`;
+}
+
+function buildCard(s,type,radius,fontOverride){
+  const pal=getPal(s.palette);
+  const tc=pal.dark?'dt':'lt';
+  const txtColor=pal.dark?'#fff':'#111';
+  const font=getFont(fontOverride||s.fontId);
+  const lyrHtml=(s.lyrics||'').replace(/\n/g,'<br>');
+  const noLyr='<em style="opacity:0.3">Add lyrics in card editor...</em>';
+  const r=radius||'12px';
+
+  if(type==='spotify'||!type){
+    return `<div class="c-spotify pc-${pal.id} ${tc}" style="aspect-ratio:1;border-radius:${r}">
+      <div class="ct">${artEl(s,'ca','cp')}
+        <div class="cm">
+          <div class="csong">${s.song||'Song Name'}</div>
+          <div class="cart">Song · ${s.artist||'Artist'}</div>
+        </div>
+      </div>
+      <div class="cl" style="font-family:${font.css}">${lyrHtml||noLyr}</div>
+      <div class="cf">
+        <div style="display:flex;align-items:center;gap:3px;color:${txtColor}">${spSVG}<span style="font-size:0.6rem;font-weight:900;font-family:'Nunito'">Spotify</span></div>
+        ${s.note?`<span class="cnote" style="color:${txtColor}">${s.note}</span>`:''}
+      </div>
+    </div>`;
+  }
+  if(type==='poster'){
+    return `<div class="c-poster pc-${pal.id} ${tc}" style="aspect-ratio:1;border-radius:${r}">
+      ${(s.artData||s.artUrl)?`<img class="pp-art" src="${s.artData||s.artUrl}" alt="" onerror="this.style.display='none'">`:''}
+      <div class="pp-q" style="font-family:${font.css}">${lyrHtml||noLyr}</div>
+      <div class="pp-line"></div>
+      <div class="pp-meta">${s.song||'Song'} — ${s.artist||'Artist'}</div>
+    </div>`;
+  }
+  if(type==='album'){
+    const bgSrc=s.bgData||s.bgUrl||s.artData||s.artUrl||'';
+    return `<div class="c-album" style="aspect-ratio:1;border-radius:${r};background:${pal.hex}">
+      <div class="ab-bg" ${bgSrc?`style="background-image:url('${bgSrc}')"`:''}></div>
+      <div class="ab-ov"></div>
+      <div class="ab-c">
+        <div class="ab-ly" style="font-family:${font.css}">${lyrHtml||noLyr}</div>
+        <div class="ab-sn">${s.song||'Song Name'}</div>
+        <div class="ab-ar">${s.artist||'Artist'}</div>
+      </div>
+    </div>`;
+  }
+  if(type==='minimal'){
+    const art=s.artData||s.artUrl;
+    return `<div class="c-minimal pc-${pal.id} ${tc}" style="aspect-ratio:1;border-radius:${r}">
+      <div class="ml" style="font-family:${font.css}">${lyrHtml||noLyr}</div>
+      <div class="mf">
+        <div class="ms">${s.song||'Song'} — ${s.artist||'Artist'}</div>
+        ${art?`<img class="ma" src="${art}" alt="" onerror="this.style.display='none'">`:''}
+      </div>
+    </div>`;
+  }
+  if(type==='polaroid'){
+    const art=s.artData||s.artUrl;
+    return `<div class="c-polaroid" style="aspect-ratio:1;border-radius:${r}">
+      ${art?`<img class="pa" src="${art}" alt="" onerror="this.style.display='none'">`:`<div class="pp">🎵</div>`}
+      <div class="psn">${s.song||'Song Name'}</div>
+      <div class="ply" style="font-family:${font.css}">${(s.lyrics||'').split('\n')[0]||'Add lyrics...'}</div>
+    </div>`;
+  }
+  return buildCard(s,'spotify',radius);
+}
+
+/* ══════════════════════════════════════════════
+   GRID SETUP
+══════════════════════════════════════════════ */
+const GRIDS={
+  1:{cols:1,rows:1},2:{cols:2,rows:1},4:{cols:2,rows:2},
+  6:{cols:3,rows:2},8:{cols:4,rows:2},9:{cols:3,rows:3},
+  12:{cols:4,rows:3},16:{cols:4,rows:4}
+};
+function chunk(arr,n){const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o}
+
+/* ══════════════════════════════════════════════
+   GENERATE PREVIEW
+══════════════════════════════════════════════ */
+function generate(){
+  if(!songs.length){toast('Add at least one song first!');return}
+  const type=document.getElementById('s-type').value;
+  const perPage=parseInt(document.getElementById('s-perpage').value);
+  const gap=document.getElementById('s-gap').value;
+  const radius=document.getElementById('s-radius').value;
+  const orient=document.getElementById('s-orient').value;
+  const g=GRIDS[perPage]||{cols:3,rows:2};
+  const pages=chunk(songs,perPage);
+
+  // A4 dimensions: portrait 794×1123, landscape 1123×794
+  const isLand=orient==='landscape';
+  const pw=isLand?1123:794, ph=isLand?794:1123;
+  const margin=16;
+  const innerW=pw-margin*2, innerH=ph-margin*2;
+
+  const cont=document.getElementById('preview-container');
+  cont.innerHTML='';
+
+  pages.forEach((pg,pi)=>{
+    const shell=document.createElement('div');
+    shell.className='a4-shell';
+    shell.style.width=pw+'px';
+    shell.style.minHeight=ph+'px';
+
+    const inner=document.createElement('div');
+    inner.className='a4-inner';
+    inner.style.padding=margin+'px';
+    inner.style.gridTemplateColumns=`repeat(${g.cols},1fr)`;
+    inner.style.gap=gap;
+
+    pg.forEach(s=>inner.innerHTML+=buildCard(s,type,radius));
+    const empty=perPage-pg.length;
+    for(let i=0;i<empty;i++)inner.innerHTML+=`<div style="aspect-ratio:1"></div>`;
+
+    shell.appendChild(inner);
+    cont.appendChild(shell);
+  });
+
+  buildPrint(type,perPage,gap,radius,orient);
+
+  const sec=document.getElementById('preview-section');
+  sec.style.display='block';
+  document.getElementById('prev-info').textContent=`${songs.length} cards · ${pages.length} page${pages.length>1?'s':''} · ${perPage}/page`;
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
+  toast('Preview ready!',true);
+}
+
+function buildPrint(type,perPage,gap,radius,orient){
+  const g=GRIDS[perPage]||{cols:3,rows:2};
+  const margin=document.getElementById('s-margin').value;
+
+  // inject @page orientation
+  let ps=document.getElementById('print-style');
+  if(!ps){ps=document.createElement('style');ps.id='print-style';document.head.appendChild(ps)}
+  ps.textContent=`@media print{@page{size:A4 ${orient};margin:${margin}}
+    .print-page{grid-template-columns:repeat(${g.cols},1fr);gap:${gap}}}`;
+
+  const pa=document.getElementById('print-area');pa.innerHTML='';
+  chunk(songs,perPage).forEach(pg=>{
+    const page=document.createElement('div');
+    page.className='print-page';
+    page.style.gridTemplateColumns=`repeat(${g.cols},1fr)`;
+    page.style.gap=gap;
+    pg.forEach(s=>page.innerHTML+=buildCard(s,type,radius));
+    const empty=perPage-pg.length;
+    for(let i=0;i<empty;i++)page.innerHTML+='<div></div>';
+    pa.appendChild(page);
+  });
+}
+
+function printCards(){
+  if(!songs.length){toast('Add songs first!');return}
+  generate();
+  setTimeout(()=>window.print(),350);
+}
+
+function closePrev(){
+  document.getElementById('preview-section').style.display='none';
+}
+
+/* ══════════════════════════════════════════════
+   EXPORT & IMPORT
+══════════════════════════════════════════════ */
+function exportData(){
+  if(!songs.length){toast('No songs to export!');return}
+  
+  const exportName = prompt('Enter export name (optional):', `KirtanXCards_${new Date().toISOString().split('T')[0]}`);
+  if(exportName === null) return; // User cancelled
+  
+  const statusEl = document.getElementById('data-status');
+  statusEl.textContent = '⏳ Exporting...';
+  statusEl.style.color = 'var(--g)';
+  
+  toast('⏳ Preparing export...', true);
+  
+  setTimeout(() => {
+    try {
+      // Create export data with metadata
+      const exportData = {
+        version: '1.0',
+        exportedAt: new Date().toISOString(),
+        name: exportName || 'KirtanXCards Export',
+        totalSongs: songs.length,
+        songs: songs.map(s => ({
+          song: s.song,
+          artist: s.artist,
+          lyrics: s.lyrics,
+          artUrl: s.artUrl,
+          bgUrl: s.bgUrl,
+          palette: s.palette,
+          fontId: s.fontId,
+          note: s.note
+          // Note: artData and bgData (base64 images) are not included in export
+          // Users should re-upload images when importing
+        }))
+      };
+      
+      // Create and download JSON file
+      const jsonString = JSON.stringify(exportData, null, 2);
+      const blob = new Blob([jsonString], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${exportName || 'kirtanxcards_export'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      statusEl.textContent = `✅ Exported ${songs.length} songs`;
+      statusEl.style.color = 'var(--g)';
+      setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      
+      toast(`✅ Exported ${songs.length} songs as "${exportName || 'kirtanxcards_export'}.json"`, true);
+    } catch(error) {
+      statusEl.textContent = '❌ Export failed';
+      statusEl.style.color = 'var(--red)';
+      setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      
+      toast(`❌ Export failed: ${error.message}`);
+      console.error('Export error:', error);
+    }
+  }, 100); // Small delay for UI feedback
+}
+
+function importData(){
+  document.getElementById('fi-import').click();
+}
+
+// Handle import file selection
+document.getElementById('fi-import').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  
+  if(!file.name.toLowerCase().endsWith('.json')){
+    toast('❌ Please select a valid JSON file');
+    this.value = '';
+    return;
+  }
+  
+  const statusEl = document.getElementById('data-status');
+  statusEl.textContent = '⏳ Importing...';
+  statusEl.style.color = 'var(--g)';
+  
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try {
+      toast('⏳ Importing data...', true);
+      
+      const importData = JSON.parse(ev.target.result);
+      
+      // Validate import data
+      if(!importData.songs || !Array.isArray(importData.songs)){
+        throw new Error('Invalid import file format - missing songs array');
+      }
+      
+      if(importData.songs.length === 0){
+        throw new Error('Import file contains no songs');
+      }
+      
+      // Clear existing songs if user confirms
+      let shouldClear = false;
+      if(songs.length > 0){
+        const msg = `Import ${importData.songs.length} songs from "${importData.name || 'Unknown'}"? This will ${songs.length > 0 ? 'replace' : 'add to'} your current ${songs.length} songs.`;
+        shouldClear = confirm(msg);
+      }
+      
+      if(shouldClear){
+        clearAll();
+      }
+      
+      // Import songs with progress feedback
+      let importedCount = 0;
+      let skippedCount = 0;
+      
+      importData.songs.forEach((songData, index) => {
+        if(songData && (songData.song || songData.artist || songData.lyrics)){
+          addSong({
+            song: songData.song || '',
+            artist: songData.artist || '',
+            lyrics: songData.lyrics || '',
+            artUrl: songData.artUrl || '',
+            bgUrl: songData.bgUrl || '',
+            palette: songData.palette || 'red',
+            fontId: songData.fontId || 'nunito',
+            note: songData.note || ''
+          });
+          importedCount++;
+        } else {
+          skippedCount++;
+        }
+      });
+      
+      statusEl.textContent = `✅ Imported ${importedCount} songs`;
+      statusEl.style.color = 'var(--g)';
+      setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      
+      if(importData.name){
+        toast(`📄 Imported from: ${importData.name}`, true);
+      }
+      
+    } catch(error) {
+      statusEl.textContent = '❌ Import failed';
+      statusEl.style.color = 'var(--red)';
+      setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      
+      toast(`❌ Import failed: ${error.message}`);
+      console.error('Import error:', error);
+    }
+  };
+  
+  reader.onerror = function(){
+    statusEl.textContent = '❌ Read failed';
+    statusEl.style.color = 'var(--red)';
+    setTimeout(() => { statusEl.textContent = ''; }, 3000);
+    
+    toast('❌ Failed to read import file');
+  };
+  
+  reader.readAsText(file);
+  this.value = ''; // Reset file input
+});
+
+/* ══════════════════════════════════════════════
+   SETTINGS SYNC — update arrange on perpage change
+══════════════════════════════════════════════ */
+document.getElementById('s-perpage').addEventListener('change',updateArrange);
+
+/* ══════════════════════════════════════════════
+   INIT — load credentials + demo songs
+══════════════════════════════════════════════ */
+(function init(){
+  const id=localStorage.getItem('sp_client_id');
+  const sec=localStorage.getItem('sp_client_secret');
+  if(id){document.getElementById('sp-id').value=id}
+  if(sec){document.getElementById('sp-sec').value=sec}
+  if(id&&sec){document.getElementById('api-st').textContent='✓ Credentials loaded from browser'}
+
+  // Preloaded demo cards from your screenshots
+  addSong({song:'Co2',artist:'Prateek Kuhad',
+    lyrics:"Maybe it's the silence in your eyes\nMaybe it's the lilac when you're shy\nMaybe it's the mystery of your love",palette:'red'});
+
+  addSong({song:'Alag Aasmaan',artist:'Anuv Jain',
+    lyrics:"Haan, jaa rahe ho door tum toh kya?\nMain hi toh dil ka musafir\nToh ek baar phir tu hans ke zara\nMain qaid kar loon har woh pal tera",palette:'teal'});
+
+  addSong({song:'Riha',artist:'Anuv Jain',
+    lyrics:"tera-mera hee hai ye ashiana\nraaton mein thaaron se\nyoon tut kar mere too laut aanaa\nrah jaanaa too yahaan mere",palette:'tomato'});
+
+  addSong({song:'Javeda Zindagi',artist:'Kshitij Tarey, Shilpa Rao',
+    lyrics:"tose naina laage\nshamaa ko pighalane kaa armaan kyun hai\npatange ko jalne kaa armaan kyun hai\nisi shauk kaa imtihaan jindagi hai",palette:'tomato'});
+
+  addSong({song:'Baarishein',artist:'Anuv Jain',
+    lyrics:"Tum aasman ko chhoo loge\nRoz nahi, par dheerey dheerey\nYaad aaoge aur tum bhi\nBhool jaoge, mujhe dheerey dheerey",palette:'midnight'});
+
+  addSong({song:'The Night We Met',artist:'Lord Huron',
+    lyrics:"I am not the only traveler\nWho has not repaid his debt\nI've been searching for a trail to follow again\nTake me back to the night we met",palette:'navy'});
+})();
+</script>
+</body>
+</html>

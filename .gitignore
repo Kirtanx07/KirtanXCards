@@ -1,0 +1,12 @@
+# Empty nested folder (artifact from workspace)
+KirtanXCards/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
