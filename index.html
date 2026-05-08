@@ -806,7 +806,46 @@ hr.div{border:none;border-top:1px solid var(--border);margin:22px 0}
      TAB: SPOTIFY API
 ═══════════════════════════════════════════ -->
 <div class="tab-content" id="tab-api">
-  <div class="sh"><h2>🎧 Spotify API Setup</h2><span class="badge green">Free</span></div>
+  <div class="sh"><h2>🎧 Spotify Integration</h2><span class="badge green">Auto-configured</span></div>
+
+  <div class="api-box" style="border-color:var(--g)">
+    <h3>✅ Ready to use — no setup needed</h3>
+    <p style="font-size:0.76rem;color:var(--muted);line-height:1.6;margin-bottom:12px">Spotify search is pre-configured and works out of the box. Just switch to <strong>🔍 Spotify Search</strong> in the Make Cards tab and start typing any song name.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+      <span class="tag-pill g">✓ Auto album art</span>
+      <span class="tag-pill g">✓ Song + artist autofill</span>
+      <span class="tag-pill g">✓ No login required</span>
+      <span class="tag-pill g">✓ No credentials to enter</span>
+      <span class="tag-pill g">✓ Serverless &amp; secure</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-green btn-sm" onclick="testApiConn()">🧪 Test Connection</button>
+      <span id="api-st" style="font-size:0.76rem;color:var(--muted)"></span>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="api-box">
+    <h3>⚙️ How It Works</h3>
+    <div class="api-step"><div class="as-n">🔒</div><div class="as-c"><h4>Server-side proxy</h4><p>Your Spotify API credentials are stored securely as <strong>server environment variables</strong> on Vercel — they are never exposed to the browser or visible in source code.</p></div></div>
+    <div class="api-step"><div class="as-n">🔍</div><div class="as-c"><h4>How search works</h4><p>When you search a song, the request goes to <code>/api/spotify</code> (a serverless function) which fetches results from Spotify using the secure credentials and returns them to you.</p></div></div>
+    <div class="api-step"><div class="as-n">⚡</div><div class="as-c"><h4>Instant &amp; cached</h4><p>Results are cached for 60 seconds on the server — searches feel instant and don't waste API quota on repeated queries.</p></div></div>
+    <div class="api-step"><div class="as-n">❓</div><div class="as-c"><h4>Search not working?</h4><p>Click <strong>Test Connection</strong> above. If it fails, contact the site owner at <a href="mailto:kirtankumarkori@gmail.com">kirtankumarkori@gmail.com</a>.</p></div></div>
+  </div>
+
+  <div style="height:12px"></div>
+  <div class="api-box">
+    <h3>🎵 Supported Search Types</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Song name</h4><p>e.g. <code>Co2</code>, <code>Tum Mile</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Artist name</h4><p>e.g. <code>Prateek Kuhad</code>, <code>Anuv Jain</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Artist + Song</h4><p>e.g. <code>Anuv Jain Riha</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Album name</h4><p>e.g. <code>Cold/Mess</code></p></div></div>
+    </div>
+  </div>
+</div>
+
 
   <div class="api-box" style="border-color:var(--g)">
     <h3>What you get</h3>
@@ -849,8 +888,18 @@ hr.div{border:none;border-top:1px solid var(--border);margin:22px 0}
   <div class="api-box">
     <h3>🔒 Security & Privacy</h3>
     <div class="api-step"><div class="as-n">🔐</div><div class="as-c"><h4>Fully local</h4><p>Your Client ID and Secret are stored in <code>localStorage</code> — only in your browser. They are sent directly to Spotify's API server, nowhere else.</p></div></div>
-    <div class="api-step"><div class="as-n">⚡</div><div class="as-c"><h4>Auto token refresh</h4><p>Spotify access tokens expire every 60 min. This tool auto-refreshes using your saved credentials silently.</p></div></div>
-    <div class="api-step"><div class="as-n">❓</div><div class="as-c"><h4>Troubleshooting</h4><p>Search not working? 1) Double-check Client ID + Secret (no spaces). 2) Make sure Redirect URI is exactly <code>http://localhost:3000</code>. 3) Click "Test Connection".</p></div></div>
+    <div class="api-step"><div class="as-n">❓</div><div class="as-c"><h4>Search not working?</h4><p>Click <strong>Test Connection</strong> above. If it fails, the server credentials may need updating — contact the site owner at <a href="mailto:kirtankumarkori@gmail.com">kirtankumarkori@gmail.com</a>.</p></div></div>
+  </div>
+
+  <div style="height:12px"></div>
+  <div class="api-box">
+    <h3>🎵 Supported Search</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Song name</h4><p>e.g. <code>Co2</code>, <code>Tum Mile</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Artist name</h4><p>e.g. <code>Prateek Kuhad</code>, <code>Anuv Jain</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Artist + Song</h4><p>e.g. <code>Anuv Jain Riha</code></p></div></div>
+      <div class="api-step" style="margin:0"><div class="as-n">✓</div><div class="as-c"><h4>Album name</h4><p>e.g. <code>Cold/Mess</code></p></div></div>
+    </div>
   </div>
 </div>
 
@@ -990,8 +1039,10 @@ function im(m, btn) {
   if(m==='lyrics') refreshLyricTargets();
 }
 
-function checkApiWarn(){
-  document.getElementById('api-warn').style.display = localStorage.getItem('sp_client_id') ? 'none' : 'block';
+async function checkApiWarn(){
+  // With server-side proxy, always hide the warning — API is always available
+  const w = document.getElementById('api-warn');
+  if (w) w.style.display = 'none';
 }
 
 /* ══════════════════════════════════════════════
@@ -1289,40 +1340,29 @@ function quickParse(){
 }
 
 /* ══════════════════════════════════════════════
-   SPOTIFY API
+   SPOTIFY — SERVER-SIDE PROXY
+   All calls go to /api/spotify (Vercel function)
+   Credentials are never in the browser.
 ══════════════════════════════════════════════ */
-function saveCreds(){
-  const id=document.getElementById('sp-id').value.trim();
-  const sec=document.getElementById('sp-sec').value.trim();
-  if(!id||!sec){toast('Enter both Client ID and Secret');return}
-  localStorage.setItem('sp_client_id',id);localStorage.setItem('sp_client_secret',sec);
-  spTok=null;spTokExp=0;
-  toast('Credentials saved!',true);
-  document.getElementById('api-st').textContent='✓ Saved';
-}
-function clearCreds(){
-  localStorage.removeItem('sp_client_id');localStorage.removeItem('sp_client_secret');
-  spTok=null;spTokExp=0;
-  document.getElementById('sp-id').value='';document.getElementById('sp-sec').value='';
-  document.getElementById('api-st').textContent='';toast('Credentials cleared');
-}
-async function getSpTok(){
-  if(spTok&&Date.now()<spTokExp)return spTok;
-  const id=localStorage.getItem('sp_client_id');
-  const sec=localStorage.getItem('sp_client_secret');
-  if(!id||!sec)throw new Error('No credentials saved');
-  const r=await fetch('https://accounts.spotify.com/api/token',{
-    method:'POST',
-    headers:{'Content-Type':'application/x-www-form-urlencoded','Authorization':'Basic '+btoa(id+':'+sec)},
-    body:'grant_type=client_credentials'
-  });
-  if(!r.ok)throw new Error('Auth failed ('+r.status+') — check credentials');
-  const d=await r.json();spTok=d.access_token;spTokExp=Date.now()+(d.expires_in-60)*1000;return spTok;
-}
-async function testCreds(){
-  const st=document.getElementById('api-st');st.textContent='⏳ Testing...';
-  try{await getSpTok();st.textContent='✅ Connected!';st.style.color='var(--g)';toast('Spotify connected!',true)}
-  catch(e){st.textContent='❌ '+e.message;st.style.color='var(--red)';toast('Failed: '+e.message)}
+async function testApiConn(){
+  const st=document.getElementById('api-st');
+  st.textContent='⏳ Testing...';
+  st.style.color='var(--muted)';
+  try{
+    const r=await fetch('/api/spotify?action=ping');
+    const d=await r.json();
+    if(d.ok){
+      st.textContent='✅ Spotify connected!';
+      st.style.color='var(--g)';
+      toast('Spotify is working!',true);
+    } else {
+      throw new Error(d.error||'Unknown error');
+    }
+  }catch(e){
+    st.textContent='❌ '+e.message;
+    st.style.color='var(--red)';
+    toast('Connection failed: '+e.message);
+  }
 }
 
 function debounceSp(q){
@@ -1334,14 +1374,18 @@ function debounceSp(q){
 
 async function doSearch(q){
   const panel=document.getElementById('sr-panel');
-  panel.style.display='block';panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">🔍 Searching Spotify...</div>';
+  panel.style.display='block';
+  panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">🔍 Searching Spotify...</div>';
   try{
-    const tok=await getSpTok();
-    const r=await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=10`,
-      {headers:{'Authorization':'Bearer '+tok}});
+    const r=await fetch('/api/spotify?q='+encodeURIComponent(q));
+    if(!r.ok) throw new Error('Search failed ('+r.status+')');
     const d=await r.json();
-    if(!d.tracks?.items?.length){panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">No results found</div>';document.getElementById('sr-status').textContent='No results';return}
-    // STAYS OPEN — click adds without closing
+    if(d.error) throw new Error(d.error);
+    if(!d.tracks?.items?.length){
+      panel.innerHTML='<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.8rem">No results found</div>';
+      document.getElementById('sr-status').textContent='No results';
+      return;
+    }
     panel.innerHTML=d.tracks.items.map(t=>{
       const art=t.album.images[1]?.url||t.album.images[0]?.url||'';
       const dataStr=JSON.stringify({song:t.name,artist:t.artists.map(a=>a.name).join(', '),artUrl:art}).replace(/"/g,'&quot;');
@@ -1353,8 +1397,8 @@ async function doSearch(q){
     }).join('');
     document.getElementById('sr-status').textContent=`${d.tracks.items.length} results · Click anywhere on a row to add · Search stays open`;
   }catch(e){
-    panel.innerHTML=`<div style="padding:14px;text-align:center;color:var(--red);font-size:0.8rem">Error: ${e.message}</div>`;
-    document.getElementById('sr-status').textContent='Error — check API setup';
+    panel.innerHTML=`<div style="padding:14px;text-align:center;color:var(--red);font-size:0.8rem">⚠️ ${e.message}</div>`;
+    document.getElementById('sr-status').textContent='Search error';
   }
 }
 
@@ -1707,11 +1751,7 @@ document.getElementById('s-perpage').addEventListener('change',updateArrange);
    INIT — load credentials + demo songs
 ══════════════════════════════════════════════ */
 (function init(){
-  const id=localStorage.getItem('sp_client_id');
-  const sec=localStorage.getItem('sp_client_secret');
-  if(id){document.getElementById('sp-id').value=id}
-  if(sec){document.getElementById('sp-sec').value=sec}
-  if(id&&sec){document.getElementById('api-st').textContent='✓ Credentials loaded from browser'}
+  // Server-side proxy — no browser credentials needed
 
   // Preloaded demo cards from your screenshots
   addSong({song:'Co2',artist:'Prateek Kuhad',
