@@ -10,7 +10,7 @@
 [![Personal Use](https://img.shields.io/badge/Use-Personal%20Only-red?style=for-the-badge)](./README.md)
 [![No Backend](https://img.shields.io/badge/Backend-None%20%E2%80%94%20100%25%20Browser-blue?style=for-the-badge)](./README.md)
 
-*Design beautiful printable song lyric cards — for wall art, gifts & room decor.*
+*Design beautiful printable song lyric cards — for wall art/Gifts.*
 
 ![KirtanXCards Preview](https://kirtan-x-cards.vercel.app)
 
@@ -49,7 +49,7 @@
 Frontend:    Vanilla HTML5 + CSS3 + JavaScript (ES6+)
 Fonts:       Google Fonts CDN — Syne, Nunito, Caveat, Dancing Script, Kalam,
              Instrument Serif, Pacifico, Permanent Marker
-API:         Spotify Web API (Client Credentials Flow)
+API:         Spotify Web API (Client Credentials Flow) 
              — called directly from the browser, no proxy needed
 Storage:     Browser localStorage (Spotify credentials only)
 Print:       Native browser window.print() with @media print CSS
